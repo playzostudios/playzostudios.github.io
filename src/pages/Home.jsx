@@ -1,4 +1,5 @@
 import { CONTACT_EMAIL } from '../config.js';
+import { games } from '../games.js';
 
 const platforms = [
   {
@@ -38,7 +39,7 @@ export default function Home() {
               web, Android, and Meta Quest VR &amp; AR.
             </p>
             <div className="hero-actions">
-              <a href="#platforms" className="btn btn-primary">What we build</a>
+              <a href="#games" className="btn btn-primary">Play our games</a>
               <a href="#contact" className="btn btn-ghost">Get in touch</a>
             </div>
           </div>
@@ -48,7 +49,44 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="platforms" className="section">
+      <section id="games" className="section">
+        <div className="container">
+          <h2 className="section-title">Our Games</h2>
+          <p className="section-sub">Click any game to play it now.</p>
+          <div className="games-grid">
+            {games.map((g) => (
+              <a
+                className="game-card"
+                key={g.title}
+                href={g.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${g.title}: ${g.cta}`}
+              >
+                <div className="game-thumb">
+                  <img
+                    src={`${import.meta.env.BASE_URL}${g.image}`}
+                    alt={g.title}
+                    loading="lazy"
+                    style={g.imagePosition ? { objectPosition: g.imagePosition } : undefined}
+                  />
+                  <span className={`game-platform platform-${g.platform.replace(/\s+/g, '').toLowerCase()}`}>
+                    {g.platform}
+                  </span>
+                </div>
+                <div className="game-body">
+                  <span className="game-tag">{g.tag}</span>
+                  <h3>{g.title}</h3>
+                  <p>{g.description}</p>
+                  <span className="game-cta">{g.cta} →</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="platforms" className="section section-alt">
         <div className="container">
           <h2 className="section-title">Platforms</h2>
           <p className="section-sub">One studio, many ways to play.</p>
@@ -64,7 +102,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section-alt">
+      <section className="section">
         <div className="container about">
           <h2 className="section-title">About Playzo</h2>
           <p>

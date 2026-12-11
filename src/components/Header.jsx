@@ -10,6 +10,7 @@ export default function Header() {
         </Link>
         <nav className="nav">
           <NavLink to="/home">Home</NavLink>
+          <Link to="/home#games">Games</Link>
           <Link to="/home#platforms">Platforms</Link>
           <Link to="/home#contact">Contact</Link>
           <NavLink to="/privacy-policy">Privacy Policy</NavLink>
